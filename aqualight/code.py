@@ -401,14 +401,13 @@ if __name__ == '__main__':
     # mode directive dictionary format: {device: mode},
     # where device = 'plant_lights' | 'co2-valve',  mode: 'on' | 'off'
     # or device =  'day-lights', mode 'day' | 'night' | 'evening' | 'off'
-    schedule = [(( 6, 0), 'red',    {'plant-lights': 'off', 'co2-valve': 'off', 'day-lights': 'off'}),
-                (( 7, 0), 'blue',   {'plant-lights': 'off', 'co2-valve': 'off', 'day-lights': 'night'}),
-                (( 8, 0), 'blue',   {'plant-lights': 'off', 'co2-valve':  'on', 'day-lights': 'night'}),
-                (( 9, 0), 'cyan',   {'plant-lights': 'off', 'co2-valve':  'on', 'day-lights': 'evening'}),
-                ((19, 0), 'green',  {'plant-lights':  'on', 'co2-valve':  'on', 'day-lights': 'day'}),
-                ((20, 0), 'pink',   {'plant-lights': 'off', 'co2-valve': 'off', 'day-lights': 'evening'}),
-                ((22, 0), 'yellow', {'plant-lights': 'off', 'co2-valve': 'off', 'day-lights': 'night'}),
-                ((24, 0), 'red',    {'plant-lights': 'off', 'co2-valve': 'off', 'day-lights': 'off'})]
+    schedule = [((10, 30), 'red',    {'plant-lights': 'off', 'co2-valve': 'off', 'day-lights': 'off'}),
+                ((12,  0), 'cyan',   {'plant-lights': 'off', 'co2-valve':  'on', 'day-lights': 'off'}),
+                ((18, 30), 'green',  {'plant-lights':  'on', 'co2-valve':  'on', 'day-lights': 'day'}),
+                ((19,  0), 'green',  {'plant-lights':  'on', 'co2-valve': 'off', 'day-lights': 'day'}),
+                ((19, 30), 'pink',   {'plant-lights': 'off', 'co2-valve': 'off', 'day-lights': 'evening'}),
+                ((20,  0), 'yellow', {'plant-lights': 'off', 'co2-valve': 'off', 'day-lights': 'night'}),
+                ((24,  0), 'red',    {'plant-lights': 'off', 'co2-valve': 'off', 'day-lights': 'off'})]
 
     l = Lights(hw, schedule, self_test = False)
     l.loop()
